@@ -1,6 +1,6 @@
 ---
 name: natural-geography-ui
-description: "自然地理主题 UI 设计与视觉验收流程：为地形沙盘、气候与雨影、流域水文、生态模拟、行星/地球科学可视化等页面做视觉赛马、风格样帧、设计令牌、离线单文件 Canvas 实现、界面美化、构建简报与 Playwright 截图评审；内置《造物纪》GENESIS 预设。"
+description: "自然地理主题 UI 设计与视觉验收流程：为地形沙盘、气候与雨影、流域水文、生态模拟、行星/地球科学可视化等页面做视觉赛马、风格样帧、设计令牌、离线单文件 Canvas 实现、界面美化、构建简报与 Playwright 截图评审；内置《造物纪》GENESIS 预设与 16-bit 像素图志预设。"
 license: MIT
 ---
 
@@ -26,7 +26,7 @@ license: MIT
 
 ### 0. 读上下文
 
-- 读 `references/visual-bible.md`，确认选用哪个配色预设（默认「深潮博物志」；《造物纪》GENESIS 直接沿用）。查看目标目录现有 `index.html`、截图、`report.md` 与需求说明。
+- 读 `references/visual-bible.md`，确认选用哪个配色预设（默认「深潮博物志」；《造物纪》GENESIS 直接沿用；写实山体反复像「年糕」或方向要求强风格化时，整幅改用预设 D「16-bit 像素图志」，渲染管线切换为 320×180 像素画布）。查看目标目录现有 `index.html`、截图、`report.md` 与需求说明。
 - 判定任务类型：**新方向/改版**（走第 1–2 步）还是**定向修复**（跳过赛马，直接用已有令牌）。
 - 用一句话写清：使用者在多少秒内看到什么地理过程、做什么操作、获得什么反馈，以及唯一的「招牌瞬间」。先确定主题类型：地形塑造 / 气候雨影 / 水文流域 / 生态与时间演化 / 图志观察 / 行星视口。
 
@@ -89,9 +89,9 @@ node skills/natural-geography-ui/scripts/visual_qa.mjs \
 
 | 文件 | 何时读 | 内容 |
 |---|---|---|
-| `references/visual-bible.md` | 每次开始 | 自然地理视觉定位、三套配色预设、字体、光影材质、地图/图志语言、动效、招牌瞬间、反模式、自检表 |
+| `references/visual-bible.md` | 每次开始 | 自然地理视觉定位、四套配色预设（含 16-bit 像素图志）、字体、光影材质、地图/图志语言、动效、招牌瞬间、反模式、自检表 |
 | `references/style-frames.md` | 生成参考帧前 | imagegen 提示词骨架与三个帧模板、一致性流程、令牌提取表、无 imagegen 替代方案 |
-| `references/offline-canvas-craft.md` | 写实现或修美术前 | 离线契约、CSS 令牌、相机与缩放公式、地貌类型规则、地形/雨影/LOD/图鉴卡/太空/时间轴绘制配方、性能与调试接口 |
+| `references/offline-canvas-craft.md` | 写实现或修美术前 | 离线契约、CSS 令牌、相机与缩放公式、地貌类型规则、地形/雨影/LOD/图鉴卡/太空/时间轴绘制配方、俯视造山混合方案与像素画布方案、性能与调试接口 |
 | `references/builder-brief.md` | 给构建器派单前 | 新场景简报模板、定向修复模板、返修提示词、Qoder CLI 调用示例、派单前检查 |
 | `references/visual-qa.md` | 截图评审与返修前 | 验收步骤、steps JSON 规范、截图矩阵、评分标准、缺陷分级、真实失败案例库、退出条件与报告模板 |
 
