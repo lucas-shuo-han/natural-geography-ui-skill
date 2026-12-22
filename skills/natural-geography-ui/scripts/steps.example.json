@@ -1,0 +1,17 @@
+{
+  "steps": [
+    { "type": "wait", "ms": 900 },
+    { "type": "shot", "name": "initial" },
+    { "type": "eval", "name": "initial-state", "script": "window.__sceneState ? window.__sceneState() : null" },
+    { "type": "move", "x": 720, "y": 440 },
+    { "type": "wait", "ms": 200 },
+    { "type": "shot", "name": "hover" },
+    { "type": "drag", "from": [720, 440], "to": [720, 240], "steps": 16, "holdMs": 100 },
+    { "type": "wait", "ms": 150 },
+    { "type": "shot", "name": "after-drag" },
+    { "type": "eval", "name": "after-drag-state", "script": "window.__sceneState()" },
+    { "type": "wait", "ms": 1600 },
+    { "type": "shot", "name": "after-rain" },
+    { "type": "eval", "name": "after-rain-state", "script": "window.__sceneState()" }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "tool": "natural-geography-ui/visual_qa",
+  "version": "1.1.0",
+  "verdict": "PASS",
+  "url": "scene/index.html",
+  "outDir": "qa/round-05",
+  "stepsFile": "steps.json",
+  "startedAt": "2026-12-22T23:17:27.659Z",
+  "finishedAt": "2026-12-22T23:17:38.101Z",
+  "durationMs": 10442,
+  "env": {
+    "node": "v24.13.0",
+    "platform": "win32 x64",
+    "channel": "chrome",
+    "playwright": "1.58.2",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "offline": true,
+    "locale": "zh-CN",
+    "headed": false
+  },
+  "navigation": {
+    "ok": true,
+    "status": 200,
+    "error": null
+  },
+  "counts": {
+    "shots": 6,
+    "evals": 5,
+    "assertions": 3,
+    "assertionsFailed": 0,
+    "stepErrors": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "externalRequests": 0
+  },
+  "failures": [],
+  "steps": [
+    {
+      "index": 0,
+      "type": "wait",
+      "ok": true,
+      "ms": 900
+    },
+    {
+      "index": 1,
+      "type": "shot",
+      "ok": true,
+      "file": "01-initial.png"
+    },
+    {
+      "index": 2,
+      "type": "eval",
+      "ok": true,
+      "eval": "initial-state"
+    },
+    {
+      "index": 3,
+      "type": "move",
+      "ok": true
+    },
+    {
+      "index": 4,
+      "type": "wait",
+      "ok": true,
+      "ms": 250
+    },
+    {
+      "index": 5,
+      "type": "shot",
+      "ok": true,
+      "file": "02-hover.png"
+    },
+    {
+      "index": 6,
+      "type": "drag",
+      "ok": true
+    },
+    {
+      "index": 7,
+      "type": "wait",
+      "ok": true,
+      "ms": 120
+    },
+    {
+      "index": 8,
+      "type": "shot",
+      "ok": true,
+      "file": "03-gesture-holding.png"
+    },
+    {
+      "index": 9,
+      "type": "eval",
+      "ok": true,
+      "eval": "holding-state"
+    },
+    {
+      "index": 10,
+      "type": "mouseup",
+      "ok": true
+    },
+    {
+      "index": 11,
+      "type": "wait",
+      "ok": true,
+      "ms": 350
+    },
+    {
+      "index": 12,
+      "type": "shot",
+      "ok": true,
+      "file": "04-commit-early.png"
+    },
+    {
+      "index": 13,
+      "type": "eval",
+      "ok": true,
+      "eval": "commit-early-state"
+    },
+    {
+      "index": 14,
+      "type": "wait",
+      "ok": true,
+      "ms": 1400
+    },
+    {
+      "index": 15,
+      "type": "shot",
+      "ok": true,
+      "file": "05-commit-late.png"
+    },
+    {
+      "index": 16,
+      "type": "eval",
+      "ok": true,
+      "eval": "commit-late-state"
+    },
+    {
+      "index": 17,
+      "type": "assert",
+      "ok": true,
+      "assertion": "committed-and-raised",
+      "assertOk": true
+    },
+    {
+      "index": 18,
+      "type": "assert",
+      "ok": true,
+      "assertion": "rain-shadow-strong",
+      "assertOk": true
+    },
+    {
+      "index": 19,
+      "type": "click",
+      "ok": true,
+      "selector": "#reset"
+    },
+    {
+      "index": 20,
+      "type": "wait",
+      "ok": true,
+      "ms": 500
+    },
+    {
+      "index": 21,
+      "type": "shot",
+      "ok": true,
+      "file": "06-reverted.png"
+    },
+    {
+      "index": 22,
+      "type": "eval",
+      "ok": true,
+      "eval": "reverted-state"
+    },
+    {
+      "index": 23,
+      "type": "assert",
+      "ok": true,
+      "assertion": "reset-clean",
+      "assertOk": true
+    }
+  ],
+  "shots": [
+    {
+      "file": "01-initial.png",
+      "name": "initial",
+      "step": 1,
+      "fullPage": false
+    },
+    {
+      "file": "02-hover.png",
+      "name": "hover",
+      "step": 5,
+      "fullPage": false
+    },
+    {
+      "file": "03-gesture-holding.png",
+      "name": "gesture-holding",
+      "step": 8,
+      "fullPage": false
+    },
+    {
+      "file": "04-commit-early.png",
+      "name": "commit-early",
+      "step": 12,
+      "fullPage": false
+    },
+    {
+      "file": "05-commit-late.png",
+      "name": "commit-late",
+      "step": 15,
+      "fullPage": false
+    },
+    {
+      "file": "06-reverted.png",
+      "name": "reverted",
+      "step": 21,
+      "fullPage": false
+    }
+  ],
+  "evals": [
+    {
+      "step": 2,
+      "name": "initial-state",
+      "ok": true,
+      "value": {
+        "phase": "idle",
+        "maxHeight": 128,
+        "raised": 0,
+        "committed": false,
+        "rainfall": 0,
+        "dryness": 0,
+        "peakX": 636,
+        "peakY": 300
+      }
+    },
+    {
+      "step": 9,
+      "name": "holding-state",
+      "ok": true,
+      "value": {
+        "phase": "sculpting",
+        "maxHeight": 512,
+        "raised": 384,
+        "committed": false,
+        "rainfall": 0,
+        "dryness": 0,
+        "peakX": 868,
+        "peakY": 476
+      }
+    },
+    {
+      "step": 13,
+      "name": "commit-early-state",
+      "ok": true,
+      "value": {
+        "phase": "settling",
+        "maxHeight": 512,
+        "raised": 384,
+        "committed": true,
+        "rainfall": 0.915,
+        "dryness": 0.713,
+        "peakX": 868,
+        "peakY": 476
+      }
+    },
+    {
+      "step": 16,
+      "name": "commit-late-state",
+      "ok": true,
+      "value": {
+        "phase": "committed",
+        "maxHeight": 512,
+        "raised": 384,
+        "committed": true,
+        "rainfall": 0.95,
+        "dryness": 0.74,
+        "peakX": 868,
+        "peakY": 476
+      }
+    },
+    {
+      "step": 22,
+      "name": "reverted-state",
+      "ok": true,
+      "value": {
+        "phase": "idle",
+        "maxHeight": 128,
+        "raised": 0,
+        "committed": false,
+        "rainfall": 0,
+        "dryness": 0,
+        "peakX": 636,
+        "peakY": 300
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "step": 17,
+      "name": "committed-and-raised",
+      "ok": true,
+      "expected": "truthy",
+      "value": true,
+      "message": "松手后 committed 应为 true 且 raised > 0"
+    },
+    {
+      "step": 18,
+      "name": "rain-shadow-strong",
+      "ok": true,
+      "expected": "truthy",
+      "value": true,
+      "message": "提交后 rainfall 应 ≥0.9 且 dryness 应 ≥0.6"
+    },
+    {
+      "step": 23,
+      "name": "reset-clean",
+      "ok": true,
+      "expected": "truthy",
+      "value": true,
+      "message": "重置后应回到 idle 且 raised/rainfall/dryness 归零"
+    }
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "externalRequests": []
+}

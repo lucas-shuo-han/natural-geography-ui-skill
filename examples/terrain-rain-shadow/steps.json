@@ -1,0 +1,28 @@
+{
+  "steps": [
+    { "type": "wait", "ms": 900 },
+    { "type": "shot", "name": "initial" },
+    { "type": "eval", "name": "initial-state", "script": "window.__sceneState()" },
+    { "type": "move", "x": 700, "y": 470 },
+    { "type": "wait", "ms": 250 },
+    { "type": "shot", "name": "hover" },
+    { "type": "drag", "from": [700, 470], "to": [700, 250], "steps": 18, "holdMs": 100, "release": false },
+    { "type": "wait", "ms": 120 },
+    { "type": "shot", "name": "gesture-holding" },
+    { "type": "eval", "name": "holding-state", "script": "window.__sceneState()" },
+    { "type": "mouseup" },
+    { "type": "wait", "ms": 350 },
+    { "type": "shot", "name": "commit-early" },
+    { "type": "eval", "name": "commit-early-state", "script": "window.__sceneState()" },
+    { "type": "wait", "ms": 1400 },
+    { "type": "shot", "name": "commit-late" },
+    { "type": "eval", "name": "commit-late-state", "script": "window.__sceneState()" },
+    { "type": "assert", "name": "committed-and-raised", "script": "(() => { const s = window.__sceneState(); return s.committed === true && s.raised > 0; })()", "message": "松手后 committed 应为 true 且 raised > 0" },
+    { "type": "assert", "name": "rain-shadow-strong", "script": "(() => { const s = window.__sceneState(); return s.rainfall >= 0.9 && s.dryness >= 0.6; })()", "message": "提交后 rainfall 应 ≥0.9 且 dryness 应 ≥0.6" },
+    { "type": "click", "selector": "#reset" },
+    { "type": "wait", "ms": 500 },
+    { "type": "shot", "name": "reverted" },
+    { "type": "eval", "name": "reverted-state", "script": "window.__sceneState()" },
+    { "type": "assert", "name": "reset-clean", "script": "(() => { const s = window.__sceneState(); return s.phase === 'idle' && s.raised === 0 && s.committed === false && s.rainfall === 0 && s.dryness === 0; })()", "message": "重置后应回到 idle 且 raised/rainfall/dryness 归零" }
+  ]
+}
