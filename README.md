@@ -2,21 +2,21 @@
 
 自然地理 × 自然纪录片 UI 设计 skill：把「卫星纪录片 / 地形测绘图 + 博物学图志 + 可亲手操作的地表过程」变成一套可复现、可截图验收的 UI 生产流程。
 
-适用于地形沙盘、气候与雨影、流域水文、生态与地质时间轴、图志观察卡、行星与地球科学可视化等自然地理主题页面；内置《造物纪》GENESIS 的「深潮博物志」预设，也可直接改用暖砂图志 / 冰海测绘等预设或派生新题材。
+适用于地形沙盘、气候与雨影、流域水文、生态与地质时间轴、图志观察卡、行星与地球科学可视化等自然地理主题页面；内置《造物纪》GENESIS 的「深潮博物志」预设，也可直接改用暖砂图志 / 冰海测绘 / **青绿山水长卷**等预设或派生新题材。
 
 ## 它复现的流程
 
 ```text
 读上下文 → 视觉方向三案赛马 → imagegen 风格样帧（2–3 张 16:9）
-        → 设计令牌 + 构建简报 → 离线单文件 Canvas 实现
-        → Playwright + Chrome 截图评审 → 定点返修 → 证据交付
+        → 设计令牌 + 构建简报 → 离线单文件实现（Canvas 2D / SVG / WebGL / DOM+CSS 自选）
+        → Playwright + Chrome 截图 → 独立评审盲评 → 定点返修 → 证据交付
 ```
 
 1. **视觉赛马**：方向未定时提交 3 个差异明显的方向，按权重独立评审选出 1 个，写死设计令牌；不把风格自由留给廉价构建模型。
 2. **风格样帧**：用 imagegen 生成宏观主视图、近景/图志卡、地理过程奇观 2–3 张参考帧；只提取色板、光向、明暗层次、纹理密度等可编码规则，不把生成图塞进离线页面。
 3. **设计令牌与简报**：每个视觉形容词都落到精确色值、字体栈、几何、阈值；给 Qoder 等执行型模型的任务简报短而硬，含验收点、反例与 `window.__sceneState()` 调试接口。
-4. **离线单文件 Canvas 手艺**：0 外部请求、系统字体回退、高度场晕渲、山体受光/背阴/雪线/投影、雨影粒子、三级 LOD、羊皮纸图志卡、可逆时间轴、球面光照星球；像素预设提供 320×180 低分辨率画布配方（Bayer 抖动地形、逐级放大的像素雪峰精灵、像素云雨）；覆盖喀斯特、丹霞、冰川、沙漠、火山、峡湾、三角洲等自然地理母题。
-5. **截图验收循环**：Playwright 驱动本机 Chrome，1280×720 离线采集初始/悬停/手势中/提交后/回退截图与状态值；按评分表与 P0/P1/P2 分级返修，证据只追加不覆盖。
+4. **离线单文件手艺**（技术栈自选，配方以 Canvas 2D 为主）：0 外部请求、系统字体回退；高度场晕渲、山体受光/背阴/雪线/投影、雨影粒子、三级 LOD、羊皮纸图志卡、可逆时间轴、球面光照星球；**青绿山水长卷预设**（多峰叠脊矿物渐变层峦、干湿双底图 + 移动锋线、密度场墨块叠染云、江流沙洲）与像素画布方案（试验性，已被用户否决）等可复用配方。
+5. **截图验收 + 独立评审**：Playwright 驱动本机 Chrome，1280×720 离线采集初始/悬停/手势中/提交后/回退截图与状态值；构建者不得自评通过，**视觉结论由独立评审（盲评 agent 或强视觉模型）按评分表裁决**，按 P0/P1/P2 分级返修，证据只追加不覆盖。
 6. **反 AI 廉价感**：把「模糊灰团山、平涂色块、静态贴图感、卡通小虫、扁平暗星球、SaaS 仪表盘、玻璃拟态、紫色渐变、emoji 按钮」等真实翻车点写成明文反例。
 
 ## 仓库结构
@@ -28,15 +28,16 @@ natural-geography-ui-skill/
 ├── skills/natural-geography-ui/    # 可安装的 skill 本体
 │   ├── SKILL.md                    # 触发条件、红线、工作流、快速命令
 │   ├── references/
-│   │   ├── visual-bible.md         # 视觉圣经：四套配色预设（含 16-bit 像素图志）、字体、光影、图志/测绘语言、招牌瞬间、反模式
+│   │   ├── visual-bible.md         # 视觉圣经：五套配色预设（含青绿山水长卷、16-bit 像素图志）、字体、光影、图志/测绘语言、招牌瞬间、反模式
 │   │   ├── style-frames.md         # imagegen 样帧提示词骨架与三个帧模板、令牌提取表
-│   │   ├── offline-canvas-craft.md # 离线 Canvas 配方：相机、地形晕渲、雨影、水文、LOD、图志卡、太空、像素画布方案
+│   │   ├── offline-canvas-craft.md # 离线 Canvas 配方：相机、地形晕渲、雨影、水文、LOD、图志卡、太空、青绿山水长卷方案、像素画布方案
 │   │   ├── builder-brief.md        # 新场景简报、定向修复、返修提示词、Qoder CLI 示例
-│   │   └── visual-qa.md            # 验收协议、评分标准、真实失败案例库、报告模板
+│   │   └── visual-qa.md            # 验收协议、评分标准、独立评审纪律、真实失败案例库、报告模板
 │   └── scripts/
 │       ├── visual_qa.mjs           # Playwright + Chrome 离线视觉验收脚本（仅依赖 playwright）
 │       └── steps.example.json      # 通用 steps 模板
-├── examples/terrain-rain-shadow/         # 平滑写实示例：GLM-5.4 实测（场景、赛马/令牌/简报、五轮 QA 证据）
+├── examples/terrain-rain-shadow-scroll/  # ★ 青绿山水长卷示例：三案赛马 + 4 轮独立评审（3.95→3.85→4.00→4.32 PASS）
+├── examples/terrain-rain-shadow/         # 平滑写实示例：GLM-5.4 实测（4.33 自评后已被用户否决，仅作工程/历史记录）
 ├── examples/terrain-rain-shadow-pixel/   # 反面案例：预设 D 像素尝试（自动 QA PASS，被用户视觉否决；仅作失败记录）
 ├── tools/
 │   └── pack.py                     # 打包为 dist/natural-geography-ui.skill（zip）
@@ -105,6 +106,7 @@ Agent 会按 `SKILL.md` 的顺序读取对应参考文件，生成 `design/art-d
 - **预设 A · 深潮博物志**（默认；《造物纪》GENESIS 基准）：深青海域、湿润墨绿到干草赭黄的大陆、雪顶裸岩、羊皮纸图志卡、琥珀焦点。
 - **预设 B · 暖砂图志**：羊皮纸专题地图 / 野外考察手账，等高线、比例尺、图例、朱砂焦点。
 - **预设 C · 冰海测绘**：高纬冰川、峡湾、极地与海洋纪录片，冷蓝 + 冰白 + 低角度暖阳。
+- **预设 E · 青绿山水长卷**（2026-12-22 独立评审 PASS 4.32）：宣纸底 + 石青石绿矿物渐变层峦 + 泥金脊线 + 墨线轮廓 + 留白云气 + 朱砂印；散点透视手卷构图，放弃俯视高度场。完整示例见 `examples/terrain-rain-shadow-scroll/`。
 - **预设 D · 16-bit 像素图志（试验性 · 已实测被用户否决，默认不推荐）**：320×180 低分辨率画布 ×4 最近邻放大与 24 色像素画布配方技术可行，但纯程序化像素精灵被用户评为「占位素材感、难看」；只有拥有真实像素美术资产/手工 tile 图块时才考虑。记录见下文「预设 D 失败案例」。
 
 四套预设只是起点；赛马仍要求三个方向在构图、叙事重心与招牌瞬间上真正不同。
@@ -130,6 +132,24 @@ Agent 会按 `SKILL.md` 的顺序读取对应参考文件，生成 `design/art-d
 支持 `wait` / `shot` / `move` / `click`（坐标或选择器）/ `mousedown` / `mouseup` / `drag`（可 `release:false` 保留按住态）/ `wheel` / `key` / `eval` / `assert`，详见 `skills/natural-geography-ui/references/visual-qa.md`。`script` 支持表达式、箭头函数与 IIFE。
 
 `visual_qa.mjs` 的离线策略：本地入口默认 `offline: true`，拦截并记录所有 http(s) 外部请求与 WebSocket；输出目录非空时直接报错退出，保证每轮证据不覆盖。
+
+## 《山河图志》v3 · 青绿山水长卷（独立评审 PASS 4.32）
+
+示例：[`examples/terrain-rain-shadow-scroll/`](./examples/terrain-rain-shadow-scroll/) —— 在连续三次视觉否决（平滑写实「还是很难看呀」/ 石印「不好看呢」/ 像素「难看死了」）之后，用户明确「我不评审了，落地诊断并沉淀，现在你开始推全流程」。于是停止在同一骨架上换皮，按修订后的 skill 重跑一整条流程：
+
+1. **三案赛马（独立评审）**：《千里江山》青绿山水长卷 **89.0** / 纸雕层叠沙盘 80.0 / 铜版测绘手账 67.0；胜者 A 是唯一脱离「俯视高度场」骨架、且与「山河图志」气质天然契合的方向（`design/race.md`）。
+2. **风格样帧**：imagegen 出 A/A2/A3（+ B、C 落选方案）共 5 张 16:9 参考帧 → 只提取色板、构图、光向与材质规则写入 `design/art-direction.md`（帧含 AI 水印，未入库）。
+3. **离线单文件构建 + 截图 QA**：11 轮（round-01…11，全部自动 PASS：6 截图 / 5 eval / 3 断言 / 0 报错 / 0 外部请求），每轮目录只追加不覆盖。
+4. **独立评审门**：4 次盲评（每次全新评审 agent，未见过前几轮结论）——round-04 **3.95 NEEDS_FIX** → round-06 **3.85 NEEDS_FIX** → round-08 **4.00 NEEDS_FIX** → round-11 **4.32 PASS**（P0=0、P1=0、核心四项 ≥4、离线 5；残余 5 条 P2 写入报告）。
+5. **沉淀进 skill**：`visual-bible.md` 新增预设 E 青绿山水长卷；`offline-canvas-craft.md` 新增「青绿山水长卷方案」完整配方（多峰叠脊轮廓 + 不对称支撑边、分级造山、移动干湿锋线、密度场墨块叠染云、山脚渐隐/团雾/气晕、江流沙洲、`peakH` skew 断崖与 `peakX/peakY` 真实采样等 11 轮实测教训）；`visual-qa.md` 失败案例库新增 4 条本轮独立评审案例；`SKILL.md` 增加独立评审门、样帧先过关、不把评审推给用户、渲染栈自选等红线。
+
+| 初始 | 按住造山 | 松手早期（干湿锋面扫过） | 提交完成（雨影） |
+|---|---|---|---|
+| ![initial](./examples/terrain-rain-shadow-scroll/qa/round-11/01-initial.png) | ![holding](./examples/terrain-rain-shadow-scroll/qa/round-11/03-gesture-holding.png) | ![early](./examples/terrain-rain-shadow-scroll/qa/round-11/04-commit-early.png) | ![late](./examples/terrain-rain-shadow-scroll/qa/round-11/05-commit-late.png) |
+
+独立评审轨迹、缺陷关闭表与诚实边界见 [`examples/terrain-rain-shadow-scroll/visual-qa-report.md`](./examples/terrain-rain-shadow-scroll/visual-qa-report.md)；每轮评审原文见该目录 `qa/review-round-*.md`。
+
+> 说明：本轮构建、样帧、QA、独立评审均由本会话直接完成，未调用 TRAE、未消耗 TRAE 积分；样帧仅本地留存。
 
 ## GLM-5.4 实测验证
 
